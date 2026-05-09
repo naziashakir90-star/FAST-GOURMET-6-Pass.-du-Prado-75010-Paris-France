@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAST GOURMET — Pizza Delivered Fast in Paris</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f5f0;
+    --red: #e8001d;
+    --red-dark: #b50018;
+    --neon: #ff3d57;
+    --gray: #1a1a1a;
+    --gray-mid: #2a2a2a;
+    --gray-light: #888;
+    --text-muted: #555;
+    --card-bg: #141414;
+    --border: rgba(255,255,255,0.07);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 60px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links {
+    display: flex; align-items: center; gap: 20px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--gray-light); font-size: 0.875rem; font-weight: 500;
+    text-decoration: none; transition: color var(--transition);
+    letter-spacing: 0.03em;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--red); color: var(--white) !important;
+    padding: 8px 18px; border-radius: 100px;
+    font-weight: 600 !important; font-size: 0.85rem !important;
+    transition: background var(--transition), transform var(--transition) !important;
+  }
+  .nav-cta:hover { background: var(--neon) !important; transform: scale(1.04) !important; }
+  .nav-bag {
+    position: relative; cursor: pointer;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--gray); border-radius: 50%;
+    transition: background var(--transition);
+  }
+  .nav-bag:hover { background: var(--gray-mid); }
+  .bag-count {
+    position: absolute; top: -4px; right: -4px;
+    background: var(--red); color: #fff;
+    font-size: 0.65rem; font-weight: 700;
+    width: 16px; height: 16px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 100px 24px 60px;
+    position: relative; overflow: hidden;
+    background: var(--black);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 70% 50%, rgba(232,0,29,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-noise {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(232,0,29,0.12); border: 1px solid rgba(232,0,29,0.25);
+    padding: 5px 12px; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--neon); margin-bottom: 20px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .hero-badge::before { content: '⚡'; }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.92; letter-spacing: 1px;
+    color: var(--white);
+    animation: fadeUp 0.5s 0.1s ease both;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: normal; color: var(--red);
+    display: block;
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--gray-light);
+    max-width: 380px; line-height: 1.6;
+    animation: fadeUp 0.5s 0.2s ease both;
+    margin-bottom: 32px;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    animation: fadeUp 0.5s 0.3s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red); color: #fff;
+    font-family: var(--font-body); font-weight: 700;
+    font-size: 1rem; padding: 14px 28px;
+    border-radius: 100px; border: none; cursor: pointer;
+    text-decoration: none; transition: all var(--transition);
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover { background: var(--neon); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(232,0,29,0.35); }
+  .btn-primary svg { transition: transform var(--transition); }
+  .btn-primary:hover svg { transform: translateX(3px); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--gray-light);
+    font-family: var(--font-body); font-weight: 500;
+    font-size: 0.95rem; padding: 14px 20px;
+    border-radius: 100px; border: 1px solid var(--border);
+    cursor: pointer; text-decoration: none;
+    transition: all var(--transition);
+  }
+  .btn-ghost:hover { color: var(--white); border-color: rgba(255,255,255,0.2); }
+
+  .hero-stats {
+    display: flex; gap: 28px; margin-top: 40px;
+    animation: fadeUp 0.5s 0.4s ease both;
+  }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat-val {
+    font-family: var(--font-display);
+    font-size: 1.8rem; color: var(--white); line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--gray-light); letter-spacing: 0.05em; }
+
+  /* Hero pizza visual */
+  .hero-visual {
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: fadeIn 0.6s 0.2s ease both;
+  }
+  .pizza-img-container {
+    width: 360px; height: 360px; border-radius: 50%;
+    background: radial-gradient(circle, #1e0a0a 0%, #0a0a0a 100%);
+    border: 2px solid rgba(232,0,29,0.2);
+    overflow: hidden; position: relative;
+    box-shadow: 0 0 80px rgba(232,0,29,0.2), inset 0 0 60px rgba(232,0,29,0.05);
+    animation: float 4s ease-in-out infinite;
+  }
+  .pizza-img-container img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: saturate(1.1);
+  }
+  .hero-floating-tag {
+    position: absolute; background: var(--card-bg);
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 10px 14px; font-size: 0.8rem; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  .tag-1 { top: 20px; right: 0; animation: float 3.5s 0.5s ease-in-out infinite; }
+  .tag-2 { bottom: 40px; left: -10px; animation: float 4s 1s ease-in-out infinite; }
+  .tag-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+  .tag-dot.red { background: var(--red); }
+
+  /* ─── DELIVERY STRIP ─── */
+  .delivery-strip {
+    background: var(--red);
+    padding: 12px 24px;
+    overflow: hidden; position: relative;
+  }
+  .strip-track {
+    display: flex; gap: 48px; white-space: nowrap;
+    animation: marquee 18s linear infinite;
+    width: max-content;
+  }
+  .strip-item {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1rem; letter-spacing: 1px; color: #fff;
+  }
+
+  /* ─── QUICK ORDER ─── */
+  .section { padding: 80px 24px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 12px;
+  }
+  .section-label::before { content: ''; width: 20px; height: 2px; background: var(--red); display: inline-block; }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1; letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .section-sub { color: var(--gray-light); font-size: 0.95rem; margin-bottom: 40px; }
+
+  /* Quick order tabs */
+  .order-tabs {
+    display: flex; gap: 4px; margin-bottom: 28px;
+    background: var(--gray); border-radius: 100px;
+    padding: 4px; width: max-content;
+  }
+  .tab-btn {
+    padding: 8px 20px; border-radius: 100px;
+    border: none; background: transparent;
+    color: var(--gray-light); font-family: var(--font-body);
+    font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: all var(--transition);
+    letter-spacing: 0.02em;
+  }
+  .tab-btn.active {
+    background: var(--red); color: #fff;
+  }
+  .tab-btn:hover:not(.active) { color: var(--white); }
+
+  /* Pizza cards */
+  .pizza-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .pizza-card {
+    background: var(--card-bg); border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden; transition: transform var(--transition), box-shadow var(--transition);
+    cursor: pointer; position: relative;
+  }
+  .pizza-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.5); }
+  .pizza-card:hover .card-img img { transform: scale(1.06); }
+
+  .card-img { height: 180px; overflow: hidden; position: relative; background: #111; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .card-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--red); color: #fff;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em;
+    padding: 3px 8px; border-radius: 100px;
+  }
+  .card-body { padding: 14px 16px 16px; }
+  .card-name {
+    font-weight: 700; font-size: 0.95rem; margin-bottom: 4px;
+    color: var(--white);
+  }
+  .card-desc {
+    font-size: 0.8rem; color: var(--gray-light);
+    line-height: 1.4; margin-bottom: 12px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-price {
+    font-family: var(--font-display);
+    font-size: 1.4rem; color: var(--white); letter-spacing: 0.5px;
+  }
+  .add-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--red); border: none; color: #fff;
+    font-size: 1.2rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition);
+    font-family: var(--font-body);
+  }
+  .add-btn:hover { background: var(--neon); transform: scale(1.12); }
+  .add-btn.added { background: #22c55e; }
+
+  /* ─── CART TOAST ─── */
+  .cart-toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--white); color: var(--black);
+    padding: 14px 24px; border-radius: 100px;
+    font-weight: 700; font-size: 0.9rem;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    z-index: 200; transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    white-space: nowrap;
+  }
+  .cart-toast.show { transform: translateX(-50%) translateY(0); }
+  .toast-btn {
+    background: var(--red); color: #fff;
+    border: none; padding: 6px 14px; border-radius: 100px;
+    font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    font-family: var(--font-body);
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-section { background: var(--gray); }
+  .how-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px; background: var(--border);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .how-step {
+    background: var(--gray); padding: 32px 24px;
+    position: relative;
+  }
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 4rem; color: rgba(255,255,255,0.04);
+    position: absolute; top: 12px; right: 16px; line-height: 1;
+    pointer-events: none;
+  }
+  .step-icon {
+    width: 44px; height: 44px; border-radius: var(--radius-sm);
+    background: rgba(232,0,29,0.12); border: 1px solid rgba(232,0,29,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; margin-bottom: 16px;
+  }
+  .step-title { font-weight: 700; margin-bottom: 8px; }
+  .step-desc { font-size: 0.85rem; color: var(--gray-light); line-height: 1.5; }
+
+  /* ─── MENU SECTION ─── */
+  .menu-section { background: var(--black); }
+  .category-tabs {
+    display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap;
+  }
+  .cat-btn {
+    padding: 8px 18px; border-radius: 100px;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--gray-light);
+    font-family: var(--font-body); font-weight: 500; font-size: 0.85rem;
+    cursor: pointer; transition: all var(--transition);
+  }
+  .cat-btn.active, .cat-btn:hover {
+    background: var(--white); color: var(--black); border-color: var(--white);
+  }
+
+  .menu-list { display: grid; gap: 12px; }
+  .menu-item {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px;
+    display: flex; align-items: center; gap: 16px;
+    transition: border-color var(--transition);
+    cursor: pointer;
+  }
+  .menu-item:hover { border-color: rgba(255,255,255,0.15); }
+  .menu-item-img {
+    width: 70px; height: 70px; border-radius: var(--radius-sm);
+    overflow: hidden; flex-shrink: 0; background: #111;
+  }
+  .menu-item-img img { width: 100%; height: 100%; object-fit: cover; }
+  .menu-item-info { flex: 1; min-width: 0; }
+  .menu-item-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+  .menu-item-desc { font-size: 0.8rem; color: var(--gray-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .menu-item-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .menu-price { font-family: var(--font-display); font-size: 1.3rem; }
+  .menu-add {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--gray); border: 1px solid var(--border);
+    color: var(--white); font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all var(--transition);
+    font-family: var(--font-body);
+  }
+  .menu-add:hover { background: var(--red); border-color: var(--red); }
+
+  /* ─── TRUST ─── */
+  .trust-section { background: var(--gray); }
+  .trust-top {
+    display: grid; grid-template-columns: auto 1fr; gap: 40px;
+    align-items: start; margin-bottom: 48px;
+  }
+  .rating-block {
+    background: var(--black); border-radius: var(--radius);
+    padding: 28px 32px; text-align: center;
+    border: 1px solid var(--border);
+  }
+  .rating-num {
+    font-family: var(--font-display);
+    font-size: 4.5rem; line-height: 1; color: var(--white);
+    letter-spacing: -1px;
+  }
+  .rating-stars { font-size: 1.1rem; margin: 6px 0; }
+  .rating-count { font-size: 0.8rem; color: var(--gray-light); }
+  .rating-bars { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+  .bar-row { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
+  .bar-label { width: 20px; text-align: right; color: var(--gray-light); }
+  .bar-track { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 100px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--red); border-radius: 100px; transition: width 1s ease; }
+  .bar-count { width: 12px; color: var(--gray-light); }
+
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .review-card {
+    background: var(--black); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px 20px;
+  }
+  .review-stars { font-size: 0.8rem; margin-bottom: 10px; }
+  .review-text { font-size: 0.9rem; line-height: 1.5; margin-bottom: 14px; color: #ccc; }
+  .review-author { font-size: 0.78rem; color: var(--gray-light); font-weight: 500; }
+
+  /* ─── DELIVERY SECTION ─── */
+  .delivery-section { background: var(--black); }
+  .delivery-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  }
+  .delivery-points { display: flex; flex-direction: column; gap: 20px; }
+  .delivery-point {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 18px; background: var(--card-bg);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    transition: border-color var(--transition);
+  }
+  .delivery-point:hover { border-color: rgba(232,0,29,0.3); }
+  .point-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(232,0,29,0.1); border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .point-title { font-weight: 700; margin-bottom: 4px; }
+  .point-desc { font-size: 0.83rem; color: var(--gray-light); line-height: 1.4; }
+
+  .delivery-visual {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    height: 360px; position: relative;
+  }
+  .delivery-visual img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+  .delivery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 50%);
+    display: flex; align-items: flex-end; padding: 24px;
+  }
+  .overlay-badge {
+    background: rgba(10,10,10,0.85); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .overlay-badge-icon { font-size: 1.4rem; }
+  .overlay-badge-text strong { display: block; font-size: 0.95rem; }
+  .overlay-badge-text span { font-size: 0.78rem; color: var(--gray-light); }
+
+  /* ─── LOCATION ─── */
+  .location-section { background: var(--gray); }
+  .location-inner {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 32px; align-items: start;
+  }
+  .location-info { display: flex; flex-direction: column; gap: 20px; }
+  .info-block {
+    background: var(--black); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .info-block-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--gray-light); text-transform: uppercase; margin-bottom: 8px;
+  }
+  .info-block-val { font-size: 0.95rem; line-height: 1.5; }
+  .info-block-val a { color: var(--red); text-decoration: none; }
+  .info-block-val a:hover { text-decoration: underline; }
+
+  .map-container {
+    border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border); height: 280px;
+    background: #111; position: relative;
+  }
+  .map-container iframe { width: 100%; height: 100%; border: none; filter: invert(0.85) hue-rotate(180deg) saturate(0.8); }
+  .map-link-btn {
+    position: absolute; bottom: 14px; right: 14px;
+    background: var(--white); color: var(--black);
+    padding: 8px 14px; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 700;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    transition: background var(--transition);
+  }
+  .map-link-btn:hover { background: #ddd; }
+
+  /* ─── FINAL CTA ─── */
+  .final-cta-section {
+    background: var(--black);
+    padding: 80px 24px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .final-cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(232,0,29,0.15) 0%, transparent 70%);
+  }
+  .cta-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(232,0,29,0.1); border: 1px solid rgba(232,0,29,0.2);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 700; color: var(--neon);
+    letter-spacing: 0.06em; margin-bottom: 24px;
+  }
+  .cta-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 0.95; margin-bottom: 20px;
+    position: relative;
+  }
+  .cta-heading em { color: var(--red); font-style: normal; }
+  .cta-sub {
+    font-size: 1rem; color: var(--gray-light); margin-bottom: 36px;
+    max-width: 420px; margin-left: auto; margin-right: auto;
+  }
+  .cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--gray); border-top: 1px solid var(--border);
+    padding: 40px 24px 24px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px;
+    margin-bottom: 32px;
+  }
+  .footer-brand { display: flex; flex-direction: column; gap: 12px; }
+  .footer-logo {
+    font-family: var(--font-display); font-size: 1.6rem;
+    letter-spacing: 2px; color: var(--white); text-decoration: none;
+  }
+  .footer-logo span { color: var(--red); }
+  .footer-tagline { font-size: 0.83rem; color: var(--gray-light); line-height: 1.5; max-width: 240px; }
+  .footer-links-title {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gray-light); margin-bottom: 12px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-links a { font-size: 0.85rem; color: #888; text-decoration: none; transition: color var(--transition); }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.78rem; color: var(--text-muted);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .trust-top { grid-template-columns: 1fr; }
+    .delivery-grid { grid-template-columns: 1fr; }
+    .location-inner { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .pizza-grid { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 3.2rem; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .how-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .pizza-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gray-mid); border-radius: 100px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">FAST<span>.</span>GOURMET</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#location">Find Us</a></li>
+    <li><a href="#order" class="nav-cta">Order Now</a></li>
+  </ul>
+  <div class="nav-bag" onclick="showToast()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+    <div class="bag-count" id="bagCount">0</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">Now Delivering in Paris</div>
+      <h1>Fast Pizza.<br><em>No Waiting.</em></h1>
+      <p class="hero-sub">Hot, gourmet pizza delivered straight to your door in Paris. Order in seconds, eat in minutes.</p>
+      <div class="hero-actions">
+        <a href="#order" class="btn-primary">
+          Order Now
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#menu" class="btn-ghost">See Menu</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-val">4.1⭐</span><span class="stat-label">Google Rating</span></div>
+        <div class="stat"><span class="stat-val">30 min</span><span class="stat-label">Avg Delivery</span></div>
+        <div class="stat"><span class="stat-val">Paris</span><span class="stat-label">10th Arr.</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="pizza-img-container">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700&q=80" alt="Gourmet Pizza">
+      </div>
+      <div class="hero-floating-tag tag-1">
+        <span class="tag-dot"></span>
+        <span>Available Now</span>
+      </div>
+      <div class="hero-floating-tag tag-2">
+        <span class="tag-dot red"></span>
+        <span>🚴 On the way</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY STRIP -->
+<div class="delivery-strip">
+  <div class="strip-track" id="strip">
+    <div class="strip-item">🚴 Fast Delivery</div>
+    <div class="strip-item">🍕 Fresh Dough Daily</div>
+    <div class="strip-item">⚡ Quick Ordering</div>
+    <div class="strip-item">📍 Paris 10th Arr.</div>
+    <div class="strip-item">🔥 Hot Guaranteed</div>
+    <div class="strip-item">⭐ 4.1 Google Rating</div>
+    <div class="strip-item">🚴 Fast Delivery</div>
+    <div class="strip-item">🍕 Fresh Dough Daily</div>
+    <div class="strip-item">⚡ Quick Ordering</div>
+    <div class="strip-item">📍 Paris 10th Arr.</div>
+    <div class="strip-item">🔥 Hot Guaranteed</div>
+    <div class="strip-item">⭐ 4.1 Google Rating</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section">
+  <div class="section-inner">
+    <div class="section-label reveal">How It Works</div>
+    <h2 class="section-title reveal">Order in 3 steps</h2>
+    <div class="how-grid reveal">
+      <div class="how-step">
+        <span class="step-num">01</span>
+        <div class="step-icon">🍕</div>
+        <div class="step-title">Pick Your Pizza</div>
+        <div class="step-desc">Browse our menu and select what you want. No fluff, just fast choices.</div>
+      </div>
+      <div class="how-step">
+        <span class="step-num">02</span>
+        <div class="step-icon">📍</div>
+        <div class="step-title">Enter Your Address</div>
+        <div class="step-desc">We deliver across Paris 10th. Drop your pin and confirm in seconds.</div>
+      </div>
+      <div class="how-step">
+        <span class="step-num">03</span>
+        <div class="step-icon">🚴</div>
+        <div class="step-title">We Deliver Fast</div>
+        <div class="step-desc">Your order is prepared fresh and dispatched immediately. Hot to your door.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK ORDER -->
+<section class="section" id="order">
+  <div class="section-inner">
+    <div class="section-label reveal">Quick Order</div>
+    <h2 class="section-title reveal">Most Popular</h2>
+    <p class="section-sub reveal">Tap to add to your order — it's that fast.</p>
+    <div class="order-tabs reveal">
+      <button class="tab-btn active" onclick="filterCards('popular')">🔥 Popular</button>
+      <button class="tab-btn" onclick="filterCards('classic')">Classic</button>
+      <button class="tab-btn" onclick="filterCards('veggie')">Veggie</button>
+      <button class="tab-btn" onclick="filterCards('combo')">Combo</button>
+    </div>
+    <div class="pizza-grid" id="quickGrid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- FULL MENU -->
+<section class="section menu-section" id="menu">
+  <div class="section-inner">
+    <div class="section-label reveal">Full Menu</div>
+    <h2 class="section-title reveal">Everything we make</h2>
+    <div class="category-tabs reveal">
+      <button class="cat-btn active" onclick="filterMenu('all')">All</button>
+      <button class="cat-btn" onclick="filterMenu('pizza')">🍕 Pizzas</button>
+      <button class="cat-btn" onclick="filterMenu('combo')">📦 Combos</button>
+      <button class="cat-btn" onclick="filterMenu('drink')">🥤 Drinks</button>
+    </div>
+    <div class="menu-list" id="menuList">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="section trust-section">
+  <div class="section-inner">
+    <div class="section-label reveal">Reviews</div>
+    <h2 class="section-title reveal">Customers love it</h2>
+    <div class="trust-top reveal">
+      <div class="rating-block">
+        <div class="rating-num">4.1</div>
+        <div class="rating-stars">⭐⭐⭐⭐</div>
+        <div class="rating-count">7 Google Reviews</div>
+      </div>
+      <div class="rating-bars">
+        <div style="font-size:0.75rem;color:var(--gray-light);margin-bottom:8px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;">Rating Breakdown</div>
+        <div class="bar-row"><span class="bar-label">5★</span><div class="bar-track"><div class="bar-fill" style="width:71%"></div></div><span class="bar-count">5</span></div>
+        <div class="bar-row"><span class="bar-label">4★</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bar-count">0</span></div>
+        <div class="bar-row"><span class="bar-label">3★</span><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><span class="bar-count">1</span></div>
+        <div class="bar-row"><span class="bar-label">2★</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bar-count">0</span></div>
+        <div class="bar-row"><span class="bar-label">1★</span><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><span class="bar-count">1</span></div>
+      </div>
+    </div>
+    <div class="reviews-grid reveal">
+      <div class="review-card">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Quick delivery, pizza was still hot when it arrived. Will definitely order again."</p>
+        <span class="review-author">— Sophie M., Paris</span>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Hot and fresh — exactly what you want from delivery. No complaints at all."</p>
+        <span class="review-author">— Thomas R., Paris</span>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Super fast, good price, great taste. Best pizza delivery I've found in the 10th."</p>
+        <span class="review-author">— Camille D., Paris</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY SECTION -->
+<section class="section delivery-section" id="delivery">
+  <div class="section-inner">
+    <div class="delivery-grid">
+      <div>
+        <div class="section-label reveal">Delivery</div>
+        <h2 class="section-title reveal">Built for speed</h2>
+        <p class="section-sub reveal">We don't mess around. Every pizza is made fresh and dispatched fast.</p>
+        <div class="delivery-points reveal">
+          <div class="delivery-point">
+            <div class="point-icon">⏱️</div>
+            <div>
+              <div class="point-title">Fast Turnaround</div>
+              <div class="point-desc">From order to door as quickly as possible — no unnecessary delays.</div>
+            </div>
+          </div>
+          <div class="delivery-point">
+            <div class="point-icon">📍</div>
+            <div>
+              <div class="point-title">Paris Delivery Zone</div>
+              <div class="point-desc">We operate in the 10th arrondissement and surrounding areas.</div>
+            </div>
+          </div>
+          <div class="delivery-point">
+            <div class="point-icon">🔥</div>
+            <div>
+              <div class="point-title">Hot Guaranteed</div>
+              <div class="point-desc">Packaged to stay hot in transit. Your pizza arrives ready to eat.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="delivery-visual reveal">
+        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=800&q=80" alt="Pizza delivery box">
+        <div class="delivery-overlay">
+          <div class="overlay-badge">
+            <span class="overlay-badge-icon">🛵</span>
+            <div class="overlay-badge-text">
+              <strong>On the way</strong>
+              <span>Your order is being prepared</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section location-section" id="location">
+  <div class="section-inner">
+    <div class="section-label reveal">Location</div>
+    <h2 class="section-title reveal">Find us</h2>
+    <div class="location-inner reveal">
+      <div class="location-info">
+        <div class="info-block">
+          <div class="info-block-label">Address</div>
+          <div class="info-block-val">6 Pass. du Prado<br>75010 Paris, France</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">Category</div>
+          <div class="info-block-val">🍕 Pizza Delivery</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">Google Rating</div>
+          <div class="info-block-val">⭐ 4.1 / 5 — 7 Reviews</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">Directions</div>
+          <div class="info-block-val">
+            <a href="https://www.google.com/maps/place/FAST+GOURMET/@48.8699062,2.3537938" target="_blank">Open in Google Maps →</a>
+          </div>
+        </div>
+      </div>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2623.4!2d2.3537938!3d48.8699062!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDjCsDUyJzExLjciTiAywrAyMScxMy42IkU!5e0!3m2!1sen!2sfr!4v1"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Fast Gourmet Location">
+        </iframe>
+        <a href="https://www.google.com/maps/place/FAST+GOURMET/@48.8699062,2.3537938" target="_blank" class="map-link-btn">
+          📍 Open Map
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta-section">
+  <div class="cta-eyebrow">🍕 Get Your Pizza Fast</div>
+  <h2 class="cta-heading">Ready to <em>Order?</em></h2>
+  <p class="cta-sub">Fast pizza, no waiting. Join hundreds of happy customers in Paris.</p>
+  <div class="cta-actions">
+    <a href="#order" class="btn-primary" style="font-size:1.05rem;padding:16px 36px;">
+      Order Now
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+    <a href="https://www.google.com/maps/place/FAST+GOURMET/@48.8699062,2.3537938" target="_blank" class="btn-ghost">Find Us on Maps</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">FAST<span>.</span>GOURMET</a>
+      <p class="footer-tagline">Gourmet pizza, delivered fast. Serving the 10th arrondissement and beyond.</p>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <span style="font-size:0.8rem;color:var(--gray-light);">⭐ 4.1 on Google</span>
+      </div>
+    </div>
+    <div>
+      <div class="footer-links-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#order">Order Now</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#delivery">Delivery Info</a></li>
+        <li><a href="#location">Location</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-links-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="https://www.google.com/maps/place/FAST+GOURMET/@48.8699062,2.3537938" target="_blank">Google Maps</a></li>
+        <li><a href="#">6 Pass. du Prado</a></li>
+        <li><a href="#">75010 Paris, France</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Fast Gourmet. All rights reserved.</span>
+    <span>🍕 Made with love in Paris</span>
+  </div>
+</footer>
+
+<!-- CART TOAST -->
+<div class="cart-toast" id="cartToast">
+  🛒 <span id="toastMsg">Item added to cart!</span>
+  <button class="toast-btn" onclick="goToOrder()">View Order</button>
+</div>
+
+<script>
+  // ─── DATA ───
+  const pizzas = [
+    { id:1, name:'Margherita Classica', desc:'San Marzano tomato, fresh mozzarella, basil', price:'12.50', category:'classic', badge:'Classic', img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80' },
+    { id:2, name:'Pepperoni Max', desc:'Double pepperoni, mozzarella, spicy tomato base', price:'14.90', category:'popular', badge:'🔥 Best', img:'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&q=80' },
+    { id:3, name:'Quattro Formaggi', desc:'Mozzarella, gorgonzola, parmesan, ricotta', price:'15.50', category:'classic', badge:'Fan Fav', img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80' },
+    { id:4, name:'Veggie Supreme', desc:'Grilled peppers, zucchini, olives, cherry tomato', price:'13.90', category:'veggie', badge:'Veggie', img:'https://images.unsplash.com/photo-1571066811602-716837d681de?w=400&q=80' },
+    { id:5, name:'BBQ Chicken', desc:'Smoky BBQ base, grilled chicken, red onion, cheddar', price:'15.90', category:'popular', badge:'🔥 Popular', img:'https://images.unsplash.com/photo-1601924582970-9238bcb495d9?w=400&q=80' },
+    { id:6, name:'Prosciutto e Rucola', desc:'Prosciutto crudo, rocket, parmesan shavings', price:'16.50', category:'popular', badge:'Chef Pick', img:'https://images.unsplash.com/photo-1548369937-47519962c11a?w=400&q=80' },
+  ];
+
+  const menuItems = [
+    ...pizzas,
+    { id:10, name:'Pizza + Drink Combo', desc:'Any pizza + 1.5L bottle — save 3€', price:'16.90', category:'combo', img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200&q=70' },
+    { id:11, name:'Family Box', desc:'2 large pizzas + garlic bread + 2 drinks', price:'32.00', category:'combo', img:'https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=200&q=70' },
+    { id:12, name:'Coca-Cola 1.5L', desc:'Chilled on delivery', price:'3.00', category:'drink', img:'https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=200&q=70' },
+    { id:13, name:'San Pellegrino 750ml', desc:'Still or sparkling', price:'2.50', category:'drink', img:'https://images.unsplash.com/photo-1548940740-204726a19be3?w=200&q=70' },
+  ];
+
+  let cart = [];
+  let currentFilter = 'popular';
+  let menuFilter = 'all';
+
+  // ─── QUICK GRID ───
+  function renderQuickGrid(filter) {
+    const grid = document.getElementById('quickGrid');
+    const items = filter === 'popular'
+      ? pizzas.filter(p => p.category === 'popular' || p.badge?.includes('Best') || p.id <= 6)
+      : filter === 'combo'
+      ? menuItems.filter(m => m.category === 'combo')
+      : pizzas.filter(p => p.category === filter || filter === 'popular');
+    const show = items.slice(0,4);
+
+    grid.innerHTML = show.map(p => `
+      <div class="pizza-card" onclick="addToCart(${p.id})">
+        <div class="card-img">
+          <img src="${p.img}" alt="${p.name}" loading="lazy">
+          ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+        </div>
+        <div class="card-body">
+          <div class="card-name">${p.name}</div>
+          <div class="card-desc">${p.desc}</div>
+          <div class="card-footer">
+            <span class="card-price">€${p.price}</span>
+            <button class="add-btn" id="addbtn-${p.id}" onclick="event.stopPropagation();addToCart(${p.id})">+</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterCards(f) {
+    currentFilter = f;
+    document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', b.textContent.toLowerCase().includes(f) || (f==='popular'&&i===0)));
+    renderQuickGrid(f);
+  }
+
+  // ─── MENU LIST ───
+  function renderMenu(filter) {
+    const list = document.getElementById('menuList');
+    const items = filter === 'all' ? menuItems : menuItems.filter(m => m.category === filter);
+    list.innerHTML = items.map(m => `
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="${m.img}" alt="${m.name}" loading="lazy"></div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">${m.name}</div>
+          <div class="menu-item-desc">${m.desc}</div>
+        </div>
+        <div class="menu-item-right">
+          <span class="menu-price">€${m.price}</span>
+          <button class="menu-add" onclick="addToCart(${m.id})">+</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterMenu(f) {
+    menuFilter = f;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase().includes(f) || (f==='all'&&b.textContent==='All')));
+    renderMenu(f);
+  }
+
+  // ─── CART ───
+  function addToCart(id) {
+    const item = menuItems.find(m => m.id === id);
+    if (!item) return;
+    cart.push(item);
+    document.getElementById('bagCount').textContent = cart.length;
+    document.getElementById('toastMsg').textContent = `${item.name} added!`;
+
+    const btn = document.getElementById(`addbtn-${id}`);
+    if (btn) { btn.classList.add('added'); btn.textContent = '✓'; setTimeout(() => { btn.classList.remove('added'); btn.textContent = '+'; }, 1500); }
+
+    showToast();
+  }
+
+  let toastTimer;
+  function showToast() {
+    const t = document.getElementById('cartToast');
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function goToOrder() {
+    document.getElementById('cartToast').classList.remove('show');
+    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ─── SCROLL REVEAL ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ─── INIT ───
+  renderQuickGrid('popular');
+  renderMenu('all');
+</script>
+</body>
+</html>
